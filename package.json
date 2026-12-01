@@ -1,0 +1,18 @@
+{
+  "name": "pulga-claude",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code skills for building a product from idea to paying users, step by step, with a local web panel.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "docs": "node tools/build-docs.mjs",
+    "docs:check": "node tools/build-docs.mjs --check",
+    "panel": "node skills/pulga/panel/server.mjs",
+    "demo": "node tools/demo.mjs"
+  }
+}

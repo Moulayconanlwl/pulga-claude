@@ -1,0 +1,14 @@
+{
+  "name": "pulga-claude",
+  "owner": { "name": "Moulayconanlwl" },
+  "metadata": {
+    "description": "Skills for building products with Claude, from idea to paying users."
+  },
+  "plugins": [
+    {
+      "name": "pulga",
+      "source": "./",
+      "description": "Build a product step by step: best-practice options at every decision, gates before each phase, lessons from a real build, and a local web panel to set up and monitor it."
+    }
+  ]
+}

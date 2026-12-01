@@ -1,0 +1,10 @@
+{
+  "name": "pulga",
+  "version": "0.1.0",
+  "description": "Build a product from idea to paying users, step by step: best-practice options at every decision, gates before each phase, lessons from a real build, and a local web panel to set up and monitor it.",
+  "author": { "name": "Moulayconanlwl" },
+  "homepage": "https://github.com/Moulayconanlwl/pulga-claude",
+  "repository": "https://github.com/Moulayconanlwl/pulga-claude",
+  "license": "MIT",
+  "keywords": ["product", "saas", "startup", "planning", "best-practices", "launch", "dashboard", "skills"]
+}
