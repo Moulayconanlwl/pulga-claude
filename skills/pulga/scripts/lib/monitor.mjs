@@ -99,7 +99,7 @@ function checksOf(rollup) {
 
 export async function pullRequests(dir) {
   const r = await run('gh', ['pr', 'list', '--state', 'open', '--limit', '10', '--json', 'number,title,headRefName,url,isDraft,updatedAt,statusCheckRollup'], { cwd: dir, timeout: 12000 });
-  if (r.missing) return { available: false, error: 'GitHub CLI (gh) is not installed' };
+  if (r.missing) return { available: false, error: 'Install the GitHub CLI (gh) and sign in to see pull requests here.' };
   if (!r.ok) return { available: false, error: (r.stderr.split('\n').find(Boolean) ?? 'gh failed').slice(0, 200) };
   try {
     const list = JSON.parse(r.stdout).map((p) => ({ number: p.number, title: p.title, branch: p.headRefName, url: p.url, draft: p.isDraft, updated: p.updatedAt, checks: checksOf(p.statusCheckRollup) }));

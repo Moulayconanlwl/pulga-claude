@@ -611,7 +611,7 @@ function viewMonitor() {
       h('section', { class: 'panel' },
         h('h2', {}, 'Pull requests'),
         !prs ? h('p', { class: 'hint' }, 'Checking…')
-          : !prs.available ? h('p', { class: 'hint' }, prs.error, '. Install and sign in to the GitHub CLI to see PRs here.')
+          : !prs.available ? h('p', { class: 'hint' }, prs.error)
           : prs.list.length ? h('ul', { class: 'prs' }, prs.list.map((p) => h('li', {}, h('span', { class: `checks checks-${p.checks}`, title: `Checks: ${p.checks}` }, { passing: 'Passing', failing: 'Failing', pending: 'Running', none: 'No checks' }[p.checks]), extLink(p.url, `#${p.number} ${p.title}`), p.draft ? h('span', { class: 'hint' }, ' draft') : null)))
           : h('p', { class: 'empty' }, 'No open pull requests.'),
         runs?.available && runs.list.length ? h('div', {}, h('h3', {}, 'Recent CI runs'), h('ul', { class: 'prs' }, runs.list.map((r) => {
@@ -715,7 +715,7 @@ function viewLog() {
     h('form', { class: 'inline', onsubmit: async (e) => { e.preventDefault(); if (text.value.trim() && await act('log', { text: text.value })) text.value = ''; } }, text, h('button', { class: 'btn', type: 'submit' }, 'Add note')),
     [...byDay].map(([day, entries]) => h('section', { class: 'log-day' }, h('h2', {}, day),
       h('ol', { class: 'log' }, entries.map((x) => h('li', { class: `log-${x.kind}` },
-        h('time', { datetime: x.at }, new Date(x.at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })),
+        h('time', { datetime: x.at }, new Date(x.at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })),
         h('span', { class: 'kind' }, x.kind),
         h('span', {}, x.text)))))),
   );
